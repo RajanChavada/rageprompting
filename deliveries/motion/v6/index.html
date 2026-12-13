@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Low Tide</title>
+<script src="mark.js"></script>
+<style>
+  * { box-sizing: border-box }
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px 12px 44px;
+    background: radial-gradient(ellipse at 46% 15%, #354343, #1d282a 68%, #172023);
+  }
+  main {
+    --orange: #ff6627;
+    width: min(100%, 736px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4%;
+    padding: min(5vw, 40px);
+    border-radius: 40px;
+    background: linear-gradient(150deg, #333738, #212526);
+    box-shadow: inset 0 2px 2px #ffffff42, inset 1px 0 2px #ffffff33,
+      inset -1px -2px 2px #0006, 0 2px 0 #151818, 0 13px 0 #1c2021, 0 16px 0 #111415,
+      0 20px 18px #0009, 0 42px 65px #0008;
+  }
+  section { display: grid; gap: 22px }
+  output {
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at 30% 0%, #15191b, #080b0c);
+    border-radius: 22px;
+    height: clamp(196px, 30vw, 232px);
+    box-shadow: inset 1px 3px 6px #000, 0 1px 1px 1px #ffffff3b, 0 0 0 2px #161819;
+  }
+  #signal { width: 160px; height: 160px }
+  [role=group] {
+    display: flex;
+    gap: 8px;
+    padding: 5px 5px 10px;
+    border-radius: 17px;
+    background: #121516;
+    box-shadow: 0 1px 2px #ffffff44, inset 0 2px 4px #0008;
+  }
+  button {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 12px 0;
+    cursor: pointer;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(#3c4041, #303435);
+    box-shadow: inset 0 1px 2px #ffffff40, 0 4px 0 #232627, 0 6px 5px #000d;
+  }
+  button[aria-pressed=true], button:active {
+    transform: translateY(4px);
+    box-shadow: inset 0 1px 3px #0008, 0 1px 1px #000;
+    background: #222627;
+  }
+  button[aria-pressed=true]::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    width: 16px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--orange);
+    box-shadow: 0 0 6px #ff662757;
+  }
+  :focus-visible { outline: 2px solid #fff2db; outline-offset: 4px }
+  #tuner {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    --turn: 0deg;
+  }
+  #tuner:active { cursor: grabbing }
+  #tuner i {
+    position: absolute;
+    inset: 0 calc(50% - 4px);
+    transform: rotate(var(--at));
+    pointer-events: none;
+  }
+  i::before {
+    content: "";
+    display: block;
+    width: 2px;
+    height: 2.8%;
+    margin: auto;
+    position: relative;
+    top: 1.5%;
+    border-radius: 1px;
+    background: #ffffff4d;
+  }
+  i.station::before { height: 6.5%; width: 3px; background: #f4ebd9 }
+  i:first-child::before { height: 8px; width: 8px; border-radius: 50% }
+  i.selected::before { background: var(--orange) }
+  #grip {
+    position: absolute;
+    inset: 15%;
+    border-radius: 50%;
+    background:
+      linear-gradient(150deg,#ffffff44,transparent 45%,#0007),
+      repeating-conic-gradient(#121516 0 .6deg,#454748 1deg,#2c2f30 1.4deg 2deg);
+    box-shadow: 0 0 0 6px #16191a, 0 0 0 8px #101213, 0 2px 1px 9px #ffffff17, 0 14px 18px 10px #0008;
+  }
+  #grip::before {
+    content: "";
+    position: absolute;
+    inset: 5%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 12%,#4b4e4f,#303334 70%);
+    box-shadow: inset 0 2px 2px #ffffff47, inset 0 -1px 3px #0005, 0 2px 5px #000b;
+  }
+  #needle {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    transform: rotate(var(--turn));
+  }
+  #needle::before {
+    content: "";
+    display: block;
+    height: 15%;
+    width: 3.5%;
+    margin: 8% auto;
+    background: var(--orange);
+    border-radius: 2px;
+    box-shadow: 0 -1px 1px 1px #0007, 0 1px 1px 1px #ffffff26;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #needle { transition: transform 130ms ease-out }
+    button { transition: transform 75ms ease-out }
+  }
+  @media (max-width: 600px) {
+    main { grid-template-columns: 1fr; width: min(100%, 350px); gap: 20px; padding: 24px; border-radius: 30px }
+    section { gap: 16px }
+    #tuner { width: min(100%, 264px); justify-self: center }
+  }
+  @media (max-width: 600px) and (max-height: 666px) {
+    body { padding: 10px 12px 27px }
+    main { padding: 14px 20px; gap: 12px }
+    section { gap: 12px }
+    output { height: 174px }
+    #tuner { width: min(100%, 224px) }
+  }
+</style>
+<main aria-label="Low Tide radio">
+  <section>
+    <output aria-live="polite"><tide-mark id="signal" state="locked"></tide-mark></output>
+    <div role="group" aria-label="Radio state">
+      <button aria-label="Off"><tide-mark state="off" aria-hidden="true"></tide-mark></button>
+      <button aria-label="Seek"><tide-mark state="seeking" aria-hidden="true"></tide-mark></button>
+      <button aria-label="Lock"><tide-mark state="locked" aria-hidden="true"></tide-mark></button>
+    </div>
+  </section>
+  <div id="tuner" role="slider" aria-label="Tuning dial" tabindex="0" aria-valuemin="0" aria-valuemax="12">
+    <div id="grip"><div id="needle"></div></div>
+  </div>
+</main>
+<script>
+  const screenMark = document.querySelector('#signal');
+  const tuner = document.querySelector('#tuner');
+  const buttons = document.querySelectorAll('button');
+  const ticks = [];
+  for (let angle = -120; angle <= 120; angle += 5) {
+    const tick = document.createElement('i');
+    tick.setAttribute('aria-hidden', 'true');
+    tick.style.setProperty('--at', angle + 'deg');
+    if (angle % 40 === 0) tick.className = 'station';
+    tuner.insertBefore(tick, document.querySelector('#grip'));
+    ticks.push(tick);
+  }
+
+  let position;
+  function tune(next) {
+    next = Math.max(0, Math.min(12, next));
+    if (position === next) return;
+    position = next;
+    const state = next === 0 ? 'off' : next % 2 ? 'seeking' : 'locked';
+    screenMark.setAttribute('state', state);
+    tuner.style.setProperty('--turn', (next * 20 - 120) + 'deg');
+    tuner.setAttribute('aria-valuenow', next);
+    tuner.setAttribute('aria-valuetext', state + ', ' + next);
+    ticks.forEach((tick, i) => tick.classList.toggle('selected', i === next * 4));
+    buttons.forEach(button => button.setAttribute('aria-pressed', button.firstElementChild.getAttribute('state') === state));
+  }
+
+  buttons[0].onclick = () => tune(0);
+  buttons[1].onclick = () => tune(position % 2 ? position : position === 12 ? 11 : position + 1);
+  buttons[2].onclick = () => tune(position === 0 ? 2 : position + position % 2);
+  tuner.onkeydown = event => {
+    const steps = { ArrowLeft: position - 1, ArrowDown: position - 1, ArrowUp: position + 1, ArrowRight: position + 1, Home: 0, End: 12 };
+    if (event.key in steps) {
+      event.preventDefault();
+      tune(steps[event.key]);
+    }
+  };
+  function turn(event) {
+    const bounds = tuner.getBoundingClientRect();
+    const x = event.clientX - bounds.left - bounds.width / 2;
+    const y = event.clientY - bounds.top - bounds.height / 2;
+    if (Math.hypot(x, y) < bounds.width * .09) return;
+    const angle = Math.atan2(x, -y) * 180 / Math.PI;
+    if (Math.abs(angle) > 130) return;
+    tune(Math.round(angle / 20) + 6);
+  }
+  tuner.onpointerdown = event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    tuner.setPointerCapture(event.pointerId);
+    turn(event);
+  };
+  tuner.onpointermove = event => {
+    if (tuner.hasPointerCapture(event.pointerId)) turn(event);
+  };
+  tune(6);
+</script>
+</html>

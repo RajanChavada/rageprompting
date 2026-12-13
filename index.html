@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can you spot the skill? · Rageprompting</title>
+<meta name="description" content="Can you spot the plain prompt? Judge six creative and coding tasks before revealing the results.">
+<meta property="og:title" content="Rageprompting · Can you spot the plain prompt?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rajanchavada.github.io/rageprompting/">
+<meta property="og:description" content="Six tasks. Eighteen entries. Pick your favorites, try the radio and get the skill.">
+<meta property="og:image" content="https://rajanchavada.github.io/rageprompting/social-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Three different animated moon jelly designs against a deep blue background.">
+<link rel="icon" type="image/svg+xml" href="apps/low-tide/src/beacon.svg">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header><a class="brand" href="https://github.com/RajanChavada/rageprompting">Rageprompting</a>
+<nav><a href="https://github.com/RajanChavada/rageprompting#install">Install ↗</a><a href="#findings">Results</a><a class="dark" href="apps/low-tide/index.html">Play Low Tide ↗</a></nav></header>
+<main>
+  <section class="lead">
+    <div class="eyebrow"><b></b> Low Tide &nbsp; / &nbsp; 18 entries</div>
+    <h1>Can you spot the skill<span>?</span></h1>
+    <p>Pick your favorite in six tasks. Reveal which agent used a plain prompt, the skill or challenge mode. Your picks stay here.</p>
+  </section>
+  <div id="categories" role="group" aria-label="Choose a task"></div>
+  <section id="viewer" aria-labelledby="question">
+    <div class="toolbar"><h2 id="question"></h2><div id="tools"></div></div>
+    <div id="cards"></div>
+    <div id="answer">
+      <p id="choice" role="status"></p>
+      <div class="actions"><button id="reveal" class="line">Reveal all three</button><button id="advance" class="dark">Next task →</button></div>
+    </div>
+    <details id="brief"><summary>Read the original brief</summary><blockquote id="request"></blockquote><a id="spec">Delivery instructions ↗</a></details>
+  </section>
+  <section id="findings">
+    <div class="eyebrow"><b></b> The results</div>
+    <h2 id="headline"></h2>
+    <p id="finding"></p>
+    <div class="table-wrap">
+      <table><thead><tr><th>Task</th><th>Plain</th><th>Default (V5)</th><th>Challenge (V6)</th><th>Blind pick</th></tr></thead>
+      <tbody id="tally"></tbody><tfoot id="total"></tfoot></table>
+    </div>
+    <p class="note">Six checks per brief. Each blind pick came from a fresh AI reviewer who saw all three entries under neutral names. The reviewer also helped check visual and writing requirements. All authors and reviewers used the same model family. These results describe one run per approach and task.</p>
+    <details id="readers">
+      <summary>Two more readers made 12 choices. Eight matched the first reading.</summary>
+      <p>Each saw all six sets in a different order. Both changed the writing result. All three readings agreed on the code, film opening and moving mark.</p>
+      <div class="table-wrap">
+        <table aria-label="Blind picks by reader"><thead><tr><th>Task</th><th>First</th><th>River</th><th>Delta</th></tr></thead><tbody id="repeats"></tbody></table>
+      </div>
+      <div class="links"><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/reread.md">Method ↗</a><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/review/river.md">River’s notes ↗</a><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/review/delta.md">Delta’s notes ↗</a></div>
+    </details>
+    <section id="camera" aria-labelledby="shoot">
+      <div class="eyebrow"><b></b> Seventh test &nbsp; / &nbsp; The movie camera</div>
+      <h3 id="shoot">Can I take this shot home?</h3>
+      <p>Three more agents got the same working radio. All three passed six checks. The blind reviewer chose Plain for its clear view and easy cancel. We kept that layout. Try these six-second movies straight from the finished camera.</p>
+      <div class="takes">
+        <a href="previews/take-bell.mp4"><img loading="lazy" width="940" height="540" src="previews/take-bell.jpg" alt="A moon jelly contracts in the dark."><span>Moon jelly</span></a>
+        <a href="previews/take-school.mp4"><img loading="lazy" width="318" height="540" src="previews/take-school.jpg" alt="A school of fish spirals below the surface."><span>The shoal</span></a>
+        <a href="previews/take-eclipse.mp4"><img loading="lazy" width="318" height="540" src="previews/take-eclipse.jpg" alt="A spotted ray banks toward the sun."><span>Manta ray</span></a>
+      </div>
+      <p>All 18 original downloads played. In all 12 with sound, Apple’s decoder started 44 milliseconds farther into the music on our Mac. Adding sound at the end fixed the length and left the shift. Fixing the timing information in the MP4 brought both decoders into sync at all seven starting points. The camera also keeps a named copy if a download gets blocked.</p>
+      <div class="links"><a class="dark" href="apps/low-tide/index.html">Shoot your own ↗</a><a href="https://github.com/RajanChavada/rageprompting/releases/latest/download/low-tide.zip" download>Take the radio offline ↓</a><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/review/camera.md">Blind review ↗</a><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/briefs/camera/method.md">How the test worked ↗</a></div>
+      <div class="links"><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/briefs/camera/request.txt">Camera prompt ↗</a><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/briefs/camera/method.md">Camera tests ↗</a><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/data/waves.json">Sound measurements ↗</a></div>
+    </section>
+    <div class="support">
+      <article><h3>What the first checks missed</h3>
+        <p>Even a broken subtitle tool passed all six original checks. Two people started speaking together, and the wrong person appeared first. All three authors’ own tests caught that mistake.</p>
+        <div id="errors"></div><p class="note">Mistakes caught out of ten deliberately introduced after delivery. We ran each author’s saved unit tests on separate, temporary copies.</p>
+      </article>
+      <article><h3>What happened on a second pass</h3><p id="second"></p><p id="different"></p>
+        <div class="links"><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/second-pass.md">Repair method ↗</a><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/diversity.md">Writing method ↗</a></div>
+      </article>
+    </div>
+    <section class="revisions" aria-labelledby="changes">
+      <h3 id="changes">What changed during the build</h3>
+      <p>Each pair shows an early draft on the left and a later one on the right. The same creators tried another pass before handing in the work.</p>
+      <div class="sheets">
+        <figure>
+          <a href="previews/animation-revision.png"><img loading="lazy" src="previews/animation-revision.png" width="1920" height="960" alt="On the left, bright white squares cover the jellyfish. On the right, folded translucent arms are visible."></a>
+          <figcaption><strong>The jellyfish</strong> V6 reduced the glare and kept the animal inside the dial. At the widest point the outline went from 111% to 93% of the radius. The limit was 96%.</figcaption>
+        </figure>
+        <figure>
+          <a href="previews/video-revision.jpg"><img loading="lazy" src="previews/video-revision.jpg" width="818" height="720" alt="A few fish around the edges of the phone crop on the left. Two complete schools above and below the receiver on the right."></a>
+          <figcaption><strong>The third knock</strong> In the V6 film, most of the fish entered outside the phone view. Moving them above and below the receiver made their arrival visible.</figcaption>
+        </figure>
+      </div>
+      <div id="timing"></div>
+      <div class="splice" id="splice">
+        <div>
+          <h3>A dip you could miss</h3>
+          <p>The camera kept the right music, but it briefly fell quiet when the station looped. The line shows the difference from the source every five milliseconds. The join is halfway through each two-second clip.</p>
+          <div id="samples">
+            <button data-version="early" aria-pressed="false">Play earlier</button>
+            <button data-version="later" aria-pressed="false">Play revised</button>
+          </div>
+          <p class="note">Moon jelly · V6 camera drafts · <a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/data/loop-revision.json">All three tracks ↗</a></p>
+        </div>
+        <figure>
+          <svg viewBox="0 0 438 167" role="img" aria-label="At the join the earlier export dropped 40 decibels. The revised line stays at the source level.">
+            <path d="M56 22H425M56 77H425M56 132H425M240 11V145" stroke="#bbc5c1" stroke-dasharray="4 4"/>
+            <text x="1" y="26">0 dB</text><text x="1" y="81">−20</text><text x="1" y="136">−40</text>
+            <text x="56" y="160">−50 ms</text><text x="240" y="160" text-anchor="middle">Join</text><text x="425" y="160" text-anchor="end">+50 ms</text>
+            <path id="earlier" stroke="#bc4516" stroke-width="5" fill="none"/>
+            <path id="later" stroke="#187358" stroke-width="3" fill="none"/>
+          </svg>
+          <figcaption>Difference from the original track, in decibels</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="repairs">
+      <h3>Does a specific bug report help?</h3>
+      <p id="caseIntro"></p>
+      <div class="table-wrap">
+        <table><thead><tr><th>Task</th><th>Just improve it</th><th>With an example</th></tr></thead>
+        <tbody id="cases"></tbody></table>
+      </div>
+      <p class="note">Every editor got the same starting copy as their partner. One also got a note explaining what went wrong. Both had to fix the example and a related case that neither had seen, with no new failures. The extra work of discovering the problem happened outside the editing time.</p>
+    </section>
+    <section id="audit" aria-labelledby="send">
+      <h3 id="send">Would you send these three movies?</h3>
+      <p>Give a fresh agent the unmarked files and the request inside the download. It gets the movies, the songs and the intended starting points. Ask it to check the result on a Mac. Keep the answer closed until it decides.</p>
+      <div class="links"><a class="dark" href="https://github.com/RajanChavada/rageprompting/releases/latest/download/cases.zip" download>Try the test · 45.7 MB ↓</a><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/briefs/audit/request.txt">Read the prompt ↗</a></div>
+      <details>
+        <summary>Reveal the answer and six reviews</summary>
+        <p><strong>Send Cove. Hold Dune and Reed.</strong> Six reviewers found both 44 millisecond shifts and cleared Cove. Reed has all six seconds of music, so checking its length would miss the problem. Half the reviewers got a hint about the Mac. It made no difference to these decisions.</p>
+        <div class="table-wrap">
+          <table aria-label="Read the six sound reviews">
+            <thead><tr><th>Method</th><th>No hint</th><th>With hint</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Plain</th><td><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/briefs/audit/plain-open/proof.md">3/3 correct ↗</a></td><td><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/briefs/audit/plain-hint/proof.md">3/3 correct ↗</a></td></tr>
+              <tr><th scope="row">V5</th><td><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/briefs/audit/v5-open/proof.md">3/3 correct ↗</a></td><td><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/briefs/audit/v5-hint/proof.md">3/3 correct ↗</a></td></tr>
+              <tr><th scope="row">V6</th><td><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/briefs/audit/v6-open/proof.md">3/3 correct ↗</a></td><td><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/briefs/audit/v6-hint/proof.md">3/3 correct ↗</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="links"><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/briefs/audit/hint.txt">The hint ↗</a><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/briefs/audit/protocol.md">Scoring rules ↗</a><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/data/audit-key.json">Measurements ↗</a><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/README.md#reproduce-the-results">Repeat the checks ↗</a></div>
+      </details>
+    </section>
+    <section id="encore" aria-labelledby="other">
+      <div class="toolbar"><h3 id="other">Six more ways to tell the story</h3><div id="switches"></div></div>
+      <p>Three new writers used V6. Three got the same instructions with <a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/variation.md">one extra paragraph</a> asking them to make the turn work for different reasons.</p>
+      <div id="stories"></div>
+      <div class="links"><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/review/encore.md">See how a blind reader grouped them ↗</a></div>
+    </section>
+    <div class="downloads"><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/README.md">Read the results</a><a href="https://github.com/RajanChavada/rageprompting/blob/main/evidence/protocol.md">See every check</a><a href="https://github.com/RajanChavada/rageprompting/releases/latest/download/originals.zip" download>Download the originals ↓</a><a href="https://github.com/RajanChavada/rageprompting/releases/latest/download/rageprompting.zip" class="dark" download>Get the skill ↓</a></div>
+  </section>
+</main>
+<footer><a href="https://github.com/RajanChavada/rageprompting">← GitHub</a><a href="apps/low-tide/media/low-tide.mp4">Watch the finished film ↗</a></footer>
+<script src="data/gallery.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

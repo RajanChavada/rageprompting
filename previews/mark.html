@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Low Tide indicator at two sizes</title>
+<style>
+body {margin:0;background:#020712;display:grid;place-content:center;justify-items:center;gap:min(9vh,32px);height:100vh}
+tide-mark {display:block;width:32px;height:32px}
+tide-mark:first-child {width:min(160px,65vmin);height:min(160px,65vmin)}
+</style>
+<body>
+<tide-mark></tide-mark>
+<tide-mark></tide-mark>
+<script>
+const arm=new URLSearchParams(location.search).get('side')
+if (['plain','v5','v6'].includes(arm)){
+  const s=document.createElement('script')
+  s.src='../deliveries/motion/'+arm+'/mark.js'
+  document.body.append(s)
+}
+addEventListener('message',event=>{
+  if(event.source===parent && ['off','seeking','locked'].includes(event.data)){
+    document.querySelectorAll('tide-mark').forEach(m=>m.setAttribute('state',event.data))
+  }
+})
+</script>
+</body>
+</html>

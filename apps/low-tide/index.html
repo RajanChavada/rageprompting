@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050d13">
+<title>Low Tide · An ocean radio</title>
+<link rel="icon" type="image/svg+xml" href="src/beacon.svg">
+<link rel="stylesheet" href="src/site.css">
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3.5 21 12 6 20.5Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M6 6L18 18M6 18L18 6"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 6.5H8L9.5 4H14.5L16 6.5H21.5V20H2.5V6.5Z"/><circle cx="12" cy="13" r="4.25"/></symbol>
+<symbol id="movieCamera" viewBox="0 0 24 24"><rect x="2" y="5.5" width="13" height="13" rx="2"/><path d="M15 10 22 6V18L15 14Z"/></symbol>
+<symbol id="audio" viewBox="0 0 24 24"><path d="M3 10V14M7.5 7V17M12 4V20M16.5 8V16M21 10V14"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 2V16M6 10L12 16L18 10M3 17V21H21V17"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></symbol>
+<symbol id="reverse" viewBox="0 0 24 24"><path d="M5 15L5 6L14 6M5 6L19 20"/></symbol>
+</defs></svg>
+<main id="receiver">
+  <div class="visual">
+    <div id="shore">
+      <picture><source media="(max-aspect-ratio: 2/3)" srcset="plates/portrait.png"><source media="(max-aspect-ratio: 9/10)" srcset="plates/shore.png"><img src="plates/dusk.png" fetchpriority="high" alt="An orange radio on wet sea rock. A jellyfish glows behind the glass."></picture>
+      <button id="dial" aria-label="Turn the receiver dial to tune in" title="Turn the dial"></button>
+    </div>
+    <div id="water" hidden>
+      <canvas id="sea" aria-label="Animated underwater scene"></canvas>
+      <canvas id="moon" aria-label="A moon jelly pulses in the dark"></canvas>
+      <div id="fallback" hidden><p>3D playback is unavailable here. The film includes every station.</p><button data-open="cinema">Play the film</button></div>
+      <div id="gesture" aria-hidden="true"></div>
+    </div>
+  </div>
+  <header>
+    <a id="home" href="#home" aria-label="Low Tide. Back to the receiver"><img src="src/beacon.svg" alt=""><span>Ocean Radio</span></a>
+    <nav aria-label="Collection">
+      <button data-open="cinema" class="filmLink">Film</button>
+      <button data-open="album">Photos</button>
+      <a href="../../" id="study">Experiments <svg><use href="#out"/></svg></a>
+      <button id="sound" aria-label="Sound" aria-pressed="false" title="Sound"><svg><use href="#audio"/></svg><span>Sound off</span></button>
+    </nav>
+  </header>
+  <section id="intro">
+    <div class="label"><b></b> A transmission from the future</div>
+    <h1>Low Tide</h1>
+    <p>The last human has left Earth.<br>Something is still broadcasting.</p>
+    <div class="choices">
+      <button id="start" class="primary"><svg><use href="#audio"/></svg>Tune in</button>
+      <button data-open="cinema" class="watch"><i><svg><use href="#play"/></svg></i>Watch film <small>1:28</small></button>
+    </div>
+  </section>
+  <section id="now" hidden>
+    <div class="details">
+      <div class="returns">
+        <button id="back" aria-label="Receiver"><svg class="rev"><use href="#arrow"/></svg><span>Receiver</span></button>
+        <a id="lastClip" download hidden><svg><use href="#save"/></svg><span></span><small>Save again</small></a>
+      </div>
+      <div class="label" id="band"></div>
+      <h2 id="title"></h2>
+      <p id="hint">Drag to look around. Tap the water to send a pulse.</p>
+      <label id="timing" hidden><span>Frame</span><input type="range" id="moment" step="1" aria-label="Choose a frame to save"><output id="frameNo" for="moment"></output></label>
+    </div>
+    <div class="controls">
+      <button class="round" id="freeze" aria-label="Pause scene" title="Pause scene"><svg><use href="#pause"/></svg></button>
+      <button class="round" id="capture" aria-label="Save a still" title="Save a still"><svg><use href="#camera"/></svg></button>
+      <button class="round" id="movie" aria-label="Save a 6-second movie" title="Save a 6-second movie (M)" aria-keyshortcuts="M"><svg aria-hidden="true"><use href="#movieCamera"/></svg><span>6s clip</span></button>
+      <button id="bonus" data-open="reverseStory" hidden>Fourth transmission <svg><use href="#arrow"/></svg></button>
+    </div>
+  </section>
+  <div id="tuner" role="region" aria-label="Radio tuner">
+    <div id="readout">
+      <tide-mark state="off" aria-hidden="true"></tide-mark>
+      <output for="frequency" id="reading">89.1</output><small>FM</small>
+    </div>
+    <div class="ruler">
+      <div id="ticks" aria-hidden="true"></div>
+      <div id="needle"></div>
+      <input id="frequency" type="range" min="880" max="1080" step="1" value="891" aria-label="Tune to a frequency">
+    </div>
+    <div id="presets">
+      <button data-i="0" aria-pressed="true"><em>01</em> Moon jelly</button>
+      <button data-i="1" aria-pressed="false"><em>02</em> The shoal</button>
+      <button data-i="2" aria-pressed="false"><em>03</em> Manta ray</button>
+    </div>
+  </div>
+</main>
+<p class="sr" id="notice" role="status"></p>
+<dialog id="cinema" aria-labelledby="movieName">
+  <div class="caption"><h2 id="movieName">Low Tide <small>01:28</small></h2><button class="round close" aria-label="Close film"><svg><use href="#exit"/></svg></button></div>
+  <video playsinline controls preload="none" poster="plates/dusk.png" src="media/low-tide.mp4"></video>
+  <div class="caption"><a id="saveFilm" href="media/low-tide.mp4" download><svg><use href="#save"/></svg> <span>Save</span></a><button id="cut">Trailer · 0:24</button><button data-open="reverseStory">Read story <svg><use href="#arrow"/></svg></button></div>
+</dialog>
+<dialog id="album" aria-label="Photographs">
+ <div class="caption"><h2>Field photographs</h2><button class="round close" aria-label="Close photographs"><svg><use href="#exit"/></svg></button></div>
+ <div id="print"><img id="plate" alt=""></div>
+ <div class="caption">
+   <div><strong id="credit"></strong><small>Synthetic photograph</small></div>
+   <div class="group"><a id="original" aria-label="Save photograph" title="Save photograph" download><svg><use href="#save"/></svg></a>
+   <button id="prev" class="round" aria-label="Previous photograph"><svg class="rev"><use href="#arrow"/></svg></button>
+   <button id="next" class="round" aria-label="Next photograph"><svg><use href="#arrow"/></svg></button></div>
+ </div>
+</dialog>
+<dialog id="reverseStory" aria-labelledby="poemName">
+  <div class="caption"><div class="label">Side B &nbsp; / &nbsp; 04</div><button class="round close" aria-label="Close transmission"><svg><use href="#exit"/></svg></button></div>
+  <h2 id="poemName">Last watch</h2>
+  <div id="poem"></div>
+  <button id="turn" class="primary"><svg class="rev"><use href="#arrow"/></svg> <span>Play in reverse</span></button>
+</dialog>
+<script src="src/mark.js"></script>
+<script src="src/three.min.js"></script>
+<script src="src/shoal.js"></script>
+<script src="src/ray.js"></script>
+<script src="src/radio.js"></script>
+<script src="src/water.js"></script>
+<script src="src/jelly.js"></script>
+<script src="src/broadcast.js"></script>
+<script src="src/music.js"></script>
+<script src="src/movie.js"></script>
+<script src="src/listen.js"></script>
+</body></html>

@@ -1,0 +1,21 @@
+LOW TIDE
+
+Extract the whole folder, then double-click index.html. Try a current version of Chrome or Safari. The files stay on your device.
+
+Pick a station. Drag the water to look around. Tap it to send a pulse.
+Pause to choose a frame. The still camera saves the image without controls.
+Choose 6s clip to save six seconds of movement from your current frame and angle.
+Sound on includes station music. Mute first for silence. Tap X to cancel a shot.
+If a download is blocked, use the animal name beside the back arrow to save again.
+That link keeps the last successful take until you replace it or reload the page.
+Visit all three stations to unlock the fourth transmission. Try playing it in reverse.
+The Film and Photos buttons open the two movies and six synthetic photographs.
+
+P pauses or resumes the scene. S saves a still. M takes a movie. R sends a pulse.
+Escape closes a panel or takes you back to the radio.
+
+The film and trailer are also in media/. Both have original music. The text is on screen. There is no spoken dialogue.
+The 3D scenes require WebGL. If a browser cannot draw them, open the film.
+Movie export needs a recent browser with an H.264 encoder. The still camera works without it.
+
+The license for Three.js is included at the top of src/three.min.js.

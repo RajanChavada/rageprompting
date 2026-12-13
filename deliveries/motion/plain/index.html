@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Low Tide · Ocean radio</title>
+<script src="mark.js" defer></script>
+<style>
+  * { box-sizing: border-box }
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at 25% 0, #e9e6d8, #c5c8bd 62%, #a2aba2);
+  }
+  main {
+    display: grid;
+    grid-template-columns: 278px 302px;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px 16px 26px;
+    border-radius: 38px;
+    background: linear-gradient(135deg, #3b4341, #232a29 65%, #202523);
+    box-shadow: inset 0 2px 2px #ffffff43, inset 0 -3px 2px #101311, inset 2px 0 3px #ffffff20,
+      0 6px #111615, 0 10px 8px -3px #111619ad, 4px 28px 36px -12px #131f20a1, 10px 58px 85px -26px #12251eb3;
+  }
+  .glass {
+    display: grid;
+    place-items: center;
+    height: 262px;
+    border: 6px solid #141817;
+    border-radius: 23px;
+    background: linear-gradient(142deg, #ffffff0c, transparent 58%), #0b0f0f;
+    box-shadow: 0 1px 2px #ffffff4d, 0 -1px 2px #080c0a, inset 0 3px 12px #000;
+  }
+  #display { width: 160px }
+  .tuner {
+    position: relative;
+    width: 302px;
+    height: 284px;
+    display: grid;
+    place-items: center;
+    padding-top: 54px;
+  }
+  .scale {
+    position: absolute;
+    width: 198px;
+    height: 198px;
+    top: 70px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from -65.45deg, #b6afa0 0 .9deg, transparent .9deg 5deg);
+    mask: radial-gradient(circle, transparent 63%, black 64%),
+          conic-gradient(black 66deg, transparent 66deg 294deg, black 294deg);
+    mask-composite: intersect;
+  }
+  button {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    border: 1px solid #141716;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(#37403e, #222827);
+    box-shadow: inset 0 1px 1px #ffffff42, 0 2px 2px #111, 0 3px 2px #ffffff44;
+    cursor: pointer;
+  }
+  button:first-of-type { left: 3px; top: 86px }
+  button:nth-of-type(2) { top: 7px }
+  button:last-of-type { right: 3px; top: 86px }
+  button tide-mark { opacity: .7; pointer-events: none }
+  button:is(:hover, [aria-pressed="true"]) tide-mark { opacity: 1 }
+  button[aria-pressed="true"] {
+    background: #101513;
+    box-shadow: inset 0 2px 4px #000, 0 1px 2px #ffffff42;
+  }
+  button:active { translate: 0 1px }
+  .knob {
+    position: relative;
+    width: 158px;
+    height: 158px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(#ffffff1f 0 .6deg, transparent .6deg 2deg),
+      conic-gradient(#67706b, #222927, #111413, #222827, #777f78, #67706b);
+    box-shadow: 0 0 0 4px #0c1110, 0 1px 1px 5px #ffffff2b, 2px 8px 8px #0c0f0f, 3px 14px 20px #090c0a98;
+  }
+  .knob::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background: linear-gradient(155deg, #4b5351, #333a37 48%, #212624);
+    box-shadow: inset 0 2px 1px #ffffff57, inset 0 -2px 2px #111613, 0 0 3px 1px #141716;
+  }
+  .knob::after {
+    content: "";
+    position: absolute;
+    left: 76px;
+    top: 13px;
+    width: 6px;
+    height: 28px;
+    border-radius: 3px;
+    background: #ff6c2e;
+    box-shadow: 0 -1px 2px #000, 0 1px 1px #ffffff42;
+    transform-origin: 3px 66px;
+    transform: rotate(var(--angle, 0deg));
+    pointer-events: none;
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  button:focus-visible, .knob:has(:focus-visible) { outline: 3px solid #fff1d8; outline-offset: 4px }
+  @media (prefers-reduced-motion: no-preference) {
+    .knob::after { transition: transform .22s cubic-bezier(.18, .8, .3, 1.15) }
+  }
+  @media (max-width: 680px) {
+    main { grid-template-columns: 1fr; padding: 20px 8px 12px; gap: 0; border-radius: 28px }
+    .glass { height: 216px; margin: 0 12px }
+  }
+</style>
+<main aria-label="Low Tide ocean radio">
+  <div class="glass"><tide-mark id="display" state="seeking"></tide-mark></div>
+  <div class="tuner">
+    <div class="scale"></div>
+    <button aria-label="Off"><tide-mark state="off"></tide-mark></button>
+    <button aria-label="Seeking"><tide-mark state="seeking"></tide-mark></button>
+    <button aria-label="Locked"><tide-mark state="locked"></tide-mark></button>
+    <div class="knob">
+      <input type="range" aria-label="Tuning dial" min="0" max="2" value="1">
+    </div>
+  </div>
+</main>
+<script>
+  const display = document.querySelector('#display');
+  const dial = document.querySelector('input');
+  const keys = document.querySelectorAll('button');
+
+  function tune(index) {
+    const state = keys[index].firstElementChild.getAttribute('state');
+    display.setAttribute('state', state);
+    dial.value = index;
+    dial.setAttribute('aria-valuetext', state);
+    dial.parentNode.style.setProperty('--angle', (index - 1) * 65 + 'deg');
+    keys.forEach((key, i) => key.setAttribute('aria-pressed', index === i));
+  }
+  keys.forEach((key, i) => key.addEventListener('click', () => tune(i)));
+  dial.addEventListener('input', () => tune(dial.valueAsNumber));
+  tune(dial.valueAsNumber);
+</script>
+</html>

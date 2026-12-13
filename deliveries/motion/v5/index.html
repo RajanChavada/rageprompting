@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Low Tide</title>
+<script defer src="mark.js"></script>
+<style>
+  * { box-sizing:border-box }
+  body {
+    margin:0;
+    min-height:100vh;
+    min-height:100svh;
+    display:grid;
+    place-items:center;
+    background:radial-gradient(ellipse at 40% 0%, #334346, #1c282b 55%, #10181b);
+  }
+  main {
+    width:min(622px, 94vw);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-areas:"glass dial" "keys speaker";
+    gap:24px 36px;
+    padding:34px;
+    border-radius:30px;
+    background:linear-gradient(147deg,#f6f1e3, #e9e4d7 48%, #d5cfc2);
+    box-shadow:inset 0 2px 3px #fff, inset 1px -2px 3px #938e83,
+               0 6px #a19b91, 0 8px #655f56, 0 13px 16px #0007, 1px 40px 52px #0006;
+  }
+  .glass, .core {
+    display:grid;
+    place-items:center;
+    background:linear-gradient(155deg,#1b1f20,#0e1213 70%);
+    box-shadow:0 2px 1px #fff9, 0 -1px 2px #777, inset 0 5px 10px #0009;
+    border:4px solid #252725;
+  }
+  .glass { grid-area:glass; border-radius:16px }
+  .glass tide-mark { width:160px }
+  .keys {
+    grid-area:keys;
+    display:flex;
+    height:64px;
+    padding:3px;
+    gap:2px;
+    border-radius:10px;
+    background:#131613;
+    box-shadow:0 2px 1px #fff9, 0 -1px 2px #777;
+  }
+  button {
+    cursor:pointer;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+    border:0;
+    padding:0;
+    background:none;
+  }
+  button:focus-visible { outline:3px solid #fb5e20; outline-offset:4px; z-index:1 }
+  .keys button {
+    flex:1;
+    display:grid;
+    place-content:center;
+    color:#fff8e8;
+    border-radius:3px;
+    background:linear-gradient(#404546, #303435);
+    box-shadow:inset 0 2px 2px #fff3, inset 0 -4px 1px #101111;
+  }
+  .keys button:first-child { border-radius:7px 3px 3px 7px }
+  .keys button:last-child { border-radius:3px 7px 7px 3px }
+  .keys button:hover { background:#484e50 }
+  .keys button[aria-pressed=true], .keys button:active {
+    background:#282c2d;
+    color:#ff6b32;
+    box-shadow:inset 0 3px 6px #000a, inset 0 -1px #ffffff29;
+  }
+  .keys svg { width:25px; height:25px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round }
+  .speaker {
+    grid-area:speaker;
+    align-self:center;
+    height:60px;
+    width:round(down, 100%, 10px);
+    justify-self:center;
+    background:radial-gradient(circle, #32332f 1.7px, #8e887c 2px, transparent 2.6px) center 0 / 10px 10px,
+               radial-gradient(circle, #fffefa 2px, transparent 3px) center 1px / 10px 10px;
+  }
+  .dial {
+    grid-area:dial;
+    justify-self:center;
+    width:min(230px,100%);
+    aspect-ratio:1;
+    position:relative;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    cursor:grab;
+    touch-action:none;
+    user-select:none;
+  }
+  .dial:active { cursor:grabbing }
+  .scale, .scale::after, .wheel, .pointer {
+    position:absolute; inset:0; border-radius:50%; pointer-events:none;
+  }
+  .scale {
+    background:repeating-conic-gradient(from -120.5deg,#6f706a 0deg 1deg,transparent 1deg 6deg);
+    mask:radial-gradient(circle closest-side,transparent 91%,#000 92% 98%,transparent 99%);
+  }
+  .scale::after {
+    content:"";
+    background:repeating-conic-gradient(from -121deg,#2c302e 0deg 2deg,transparent 2deg 30deg);
+  }
+  .wheel {
+    inset:10%;
+    background:repeating-conic-gradient(#cac6b9 0deg 1deg,#fffef6 2deg 3deg);
+    box-shadow:0 0 0 3px #464743, 0 4px 4px #0007, 0 8px 13px #0005;
+  }
+  .pointer {
+    inset:3%;
+    background:linear-gradient(135deg,#fffef8,#d9d5ca);
+    box-shadow:0 0 0 1px #a7a598,0 -1px 2px white,inset 0 0 5px #8c8a80;
+  }
+  .pointer::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(#ff5a16,#ff5a16) center top 4% / 5px 18% no-repeat;
+    transform:rotate(var(--angle, -30deg));
+    transition:transform 140ms ease-out;
+  }
+  .core {
+    z-index:1;
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    pointer-events:none;
+  }
+  @media (prefers-reduced-motion:reduce) { .pointer::before { transition:none } }
+  @media (max-width:570px) {
+    main {
+      width:min(316px,92vw);
+      grid-template-columns:1fr;
+      grid-template-areas:"glass" "keys" "dial";
+      padding:20px;
+      gap:16px;
+    }
+    .glass { height:194px }
+    .keys { height:56px }
+    .dial { width:182px }
+    .speaker { display:none }
+  }
+</style>
+</head>
+<body>
+<main aria-label="Low Tide radio">
+  <div class="glass"><tide-mark state="seeking"></tide-mark></div>
+  <div class="keys" role="group" aria-label="Radio state">
+    <button value="off" aria-label="Off">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8 M6.8 6a8.5 8.5 0 1 0 10.4 0"/></svg>
+    </button>
+    <button value="seeking" aria-label="Seeking">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10q5 -5 10 0t10 0 M2 16q5 -5 10 0t10 0"/></svg>
+    </button>
+    <button value="locked" aria-label="Locked">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/>
+        <path d="M7 8q-3 4 0 8 M17 8q3 4 0 8 M4 5q-5 7 0 14 M20 5q5 7 0 14"/>
+      </svg>
+    </button>
+  </div>
+  <button class="dial" aria-label="Turn dial one step. Drag or use arrow keys to tune.">
+    <span class="scale"></span>
+    <span class="wheel"><span class="pointer"></span></span>
+    <span class="core"><tide-mark state="seeking"></tide-mark></span>
+  </button>
+  <div class="speaker"></div>
+</main>
+<script>
+  const dial = document.querySelector('.dial')
+  const keys = document.querySelectorAll('.keys button')
+  const marks = document.querySelectorAll('tide-mark')
+  let step = 3
+  function tune(next) {
+    step = next
+    const state = step % 12 === 0 ? 'off' : step % 2 ? 'seeking' : 'locked'
+    dial.style.setProperty('--angle', (step - 4) * 30 + 'deg')
+    for (const key of keys) key.setAttribute('aria-pressed', key.value === state)
+    for (const mark of marks) mark.setAttribute('state', state)
+  }
+  tune(step)
+  keys.forEach((key,i) => key.onclick = () => {
+    const position = [0,3,4][i]
+    tune(position + 12 * Math.round((step - position) / 12))
+  })
+
+  let drag
+  dial.onpointerdown = e => {
+    if (e.button !== 0 || !e.isPrimary) return
+    dial.setPointerCapture(e.pointerId)
+    const bounds = dial.getBoundingClientRect()
+    const x = bounds.left + bounds.width / 2
+    const y = bounds.top + bounds.height / 2
+    const radius = Math.hypot(e.clientX - x, e.clientY - y)
+    const angle = Math.atan2(e.clientY - y, e.clientX - x)
+    drag = { x, y, angle, turns:step, moved:false, horizontal:radius < 32, origin:e.clientX, step }
+  }
+  dial.onpointermove = e => {
+    if (!drag || !dial.hasPointerCapture(e.pointerId)) return
+    if (drag.horizontal) {
+      drag.turns = drag.step + (e.clientX - drag.origin) / 28
+    } else {
+      const angle = Math.atan2(e.clientY - drag.y, e.clientX - drag.x)
+      const delta = angle - drag.angle
+      drag.turns += Math.atan2(Math.sin(delta), Math.cos(delta)) * 6 / Math.PI
+      drag.angle = angle
+    }
+    const next = Math.round(drag.turns)
+    if (next !== step) {
+      drag.moved = true
+      tune(next)
+    }
+  }
+  dial.onpointercancel = () => drag = null
+  dial.onclick = e => {
+    if (!drag?.moved || !e.detail) tune(step + 1)
+    drag = null
+  }
+  dial.onkeydown = e => {
+    if (!e.key.startsWith('Arrow')) return
+    e.preventDefault()
+    tune(step + (e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 1))
+  }
+</script>
+</body>
+</html>
