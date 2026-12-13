@@ -21,7 +21,7 @@
 <symbol id="out" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18"/></symbol>
 <symbol id="reverse" viewBox="0 0 24 24"><path d="M5 15L5 6L14 6M5 6L19 20"/></symbol>
 </defs></svg>
-<main id="receiver">
+<main id="receiver" inert>
   <div class="visual">
     <div id="shore">
       <picture><source media="(max-aspect-ratio: 2/3)" srcset="plates/portrait.png"><source media="(max-aspect-ratio: 9/10)" srcset="plates/shore.png"><img src="plates/dusk.png" fetchpriority="high" alt="An orange radio on wet sea rock. A jellyfish glows behind the glass."></picture>
@@ -48,7 +48,7 @@
     <h1>Low Tide</h1>
     <p>The last human has left Earth.<br>Something is still broadcasting.</p>
     <div class="choices">
-      <button id="start" class="primary"><svg><use href="#audio"/></svg>Tune in</button>
+      <button disabled id="start" class="primary"><svg><use href="#audio"/></svg>Loading…</button>
       <button data-open="cinema" class="watch"><i><svg><use href="#play"/></svg></i>Watch film <small>1:28</small></button>
     </div>
   </section>
@@ -120,4 +120,19 @@
 <script src="src/music.js"></script>
 <script src="src/movie.js"></script>
 <script src="src/listen.js"></script>
+<p id="loadError" role="alert" hidden style="position:fixed;bottom:0;left:0;right:0;z-index:30;padding:1rem;background:#071523;color:white;text-align:center">
+  The radio couldn't load. <a style="color:inherit" href="./">Retry</a> or <a style="color:inherit" href="media/low-tide.mp4">watch the film</a>.
+</p>
+<script>
+{
+  const button = document.getElementById('start')
+  if (button.onclick) {
+    button.lastChild.textContent = 'Tune in'
+    button.disabled = false
+    document.getElementById('receiver').inert = false
+  } else {
+    document.getElementById('loadError').hidden = false
+  }
+}
+</script>
 </body></html>
