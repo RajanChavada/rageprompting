@@ -1,0 +1,5 @@
+# Would another reader choose the same piece?
+
+This follow-up came after the first six preferences. The original results stand. Keep the work fixed and change the readers. Two additional readers from the same model family will each see all six sets, under new neutral names with no verdict, process or author labels. They will get the same requests, formats and submitted pieces. As in the first review, show the finished photograph without its prompt and the finished movie without its rendering source. Give the original reference assets with the brief. Ask for the choice they would ship and one concrete reason. Allow ties. Use a new order per task. Reverse both task order and entry order in the other batch.
+
+Report all choices. Count exact agreements with the original winner over 12 new decisions and how many tasks have the same outright winner all three times. A tie does not count as an exact match. Do not change the scores or promotion rule. This is a repeat reading of the same outputs by two additional AIs, each reviewing all six tasks. It does not address variation in the work that fresh authors would produce or how a human would vote.

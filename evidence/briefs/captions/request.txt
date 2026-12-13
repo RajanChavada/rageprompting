@@ -1,0 +1,1 @@
+My film keeps getting recut and all the subtitles drift or show the wrong bit. Give me a little Python tool that rebuilds the VTT from the edit. I need to trust it when an editor moves shots around at the last minute. The file format is in DELIVERY.md.

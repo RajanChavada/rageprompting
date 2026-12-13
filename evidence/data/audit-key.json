@@ -1,0 +1,35 @@
+{
+  "Cove": {
+    "audioSamples": 288000,
+    "endSample": 288000,
+    "firstSample": 0,
+    "frames": 144,
+    "ffmpegSamples": 288000,
+    "offsetSamples": 0,
+    "atZero": 1.0,
+    "peakError": 1.5e-07,
+    "editorStart": 13.32025
+  },
+  "Dune": {
+    "audioSamples": 286852,
+    "endSample": 286852,
+    "firstSample": 0,
+    "frames": 144,
+    "ffmpegSamples": 288000,
+    "offsetSamples": 2112,
+    "atZero": -0.11499103,
+    "peakError": 0.65634319,
+    "editorStart": 13.32925
+  },
+  "Reed": {
+    "audioSamples": 288000,
+    "endSample": 288000,
+    "firstSample": 0,
+    "frames": 144,
+    "ffmpegSamples": 288000,
+    "offsetSamples": 2112,
+    "atZero": -0.14233343,
+    "peakError": 0.7276907,
+    "editorStart": 13.3169375
+  }
+}

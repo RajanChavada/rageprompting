@@ -1,0 +1,104 @@
+{
+  "headline": "The plain prompt won four of six blind picks.",
+  "finding": "All three approaches passed all 36 checks. The readers went for a child’s reply, a jellyfish reaching through a handle, the clearest swimming and help an editor could use on deadline. The default skill (V5) won motion design. The optional challenge (V6) won the film opening.",
+  "second": "All three editors who received a bug report fixed both the example and a related case. So did all three given only a general request to improve the result. No earlier check broke.",
+  "different": "All three V6 stories used familiar knocks again. With one extra paragraph, none did. A blind reader found two distinct reasons to return per group, liked all six reversals and chose the boat hook story from the first group.",
+  "results": {
+    "animation": {
+      "pass": {
+        "plain": 6,
+        "v5": 6,
+        "v6": 6
+      },
+      "winner": "Plain",
+      "notes": {
+        "plain": "Three breaths. The bell has already lifted while the tips still swing right. This read best on the tiny dial.",
+        "v5": "Two slow strokes. The rim rolls back to show four pink rings. The side swing sometimes draws attention away from the push.",
+        "v6": "The arms separate as the jelly banks at four seconds. Some fine strands disappear on a small display."
+      }
+    },
+    "photography": {
+      "pass": {
+        "plain": 6,
+        "v5": 6,
+        "v6": 6
+      },
+      "winner": "Plain",
+      "notes": {
+        "plain": "A ruffled arm slips behind the handle and reappears inside it. The bell reaches the edge of the space for the name.",
+        "v5": "The radio is clear even in a thumbnail. The jelly’s arms nearly disappear at that size.",
+        "v6": "Look for the screw through the bell. The fringe on the left almost touches the edge of the photograph."
+      }
+    },
+    "writing": {
+      "pass": {
+        "plain": 6,
+        "v5": 6,
+        "v6": 6
+      },
+      "winner": "Plain",
+      "notes": {
+        "plain": "The child answers two knocks with three. The word “No” dismisses the child in one direction and the chain in the other.",
+        "v5": "When the hook stops moving, the same goodnight comes from inside the tug. It takes a second reading to place the taps.",
+        "v6": "Switch off the pump. The order of the lines determines whether the taps stop. This version fit the music in the finished film."
+      }
+    },
+    "video": {
+      "pass": {
+        "plain": 6,
+        "v5": 6,
+        "v6": 6
+      },
+      "winner": "V6",
+      "notes": {
+        "plain": "Watch the crab’s eyes follow a fish. All four jumps survive the phone crop. The repeated burst makes the last one easier to predict.",
+        "v5": "The other jellies answer on the third knock. Most disappear in portrait. This opens the wide cut of Low Tide.",
+        "v6": "At frame 126, the speaker grille blinks. Both schools of fish stay visible in portrait. This closes the vertical trailer."
+      }
+    },
+    "motion": {
+      "pass": {
+        "plain": 6,
+        "v5": 6,
+        "v6": 6
+      },
+      "winner": "V5",
+      "notes": {
+        "plain": "The sea turns into a reflection. The arcs during the search can look like a connection before it happens.",
+        "v5": "The water rebounds as two pairs of radio waves open. The final shape made the connection clearest to the reader.",
+        "v6": "The sun lifts the wave before the rays appear. It has breathing room at 32 pixels but can also suggest a morning alarm."
+      }
+    },
+    "captions": {
+      "pass": {
+        "plain": 6,
+        "v5": 6,
+        "v6": 6
+      },
+      "winner": "Plain",
+      "notes": {
+        "plain": "The help says when the output gets replaced. The error for a blank line could give the editor more detail.",
+        "v5": "The program names the exact line with invalid Unicode. Asking for help returns an error code.",
+        "v6": "The message pinpoints a blank line in cue 220. It comes after the full command instructions each time."
+      }
+    }
+  },
+  "caseIntro": "We planted three mistakes in separate copies after scoring. The subtitle tool put simultaneous speakers in the wrong order. The film swapped left and right sound. The radio mark froze when moved to the mini player.",
+  "repairs": [
+    [
+      "Subtitle order",
+      "Both edits fixed",
+      "Both edits fixed"
+    ],
+    [
+      "Stereo sound",
+      "Both mixes fixed",
+      "Both mixes fixed"
+    ],
+    [
+      "Radio mark",
+      "Both moves fixed",
+      "Both moves fixed"
+    ]
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "plain": {
+    "0": {
+      "audioSamples": 286656,
+      "endSample": 286656,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.10900158,
+      "peakError": 0.81077537,
+      "start": 0
+    },
+    "0.016": {
+      "audioSamples": 285888,
+      "endSample": 285888,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.11088032,
+      "peakError": 0.81077537,
+      "start": 0.016
+    },
+    "9.999": {
+      "audioSamples": 285936,
+      "endSample": 285936,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.10191236,
+      "peakError": 0.69780788,
+      "start": 9.999
+    },
+    "10": {
+      "audioSamples": 285888,
+      "endSample": 285888,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.10193873,
+      "peakError": 0.69780788,
+      "start": 10
+    },
+    "10.001": {
+      "audioSamples": 287888,
+      "endSample": 287888,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.1017679,
+      "peakError": 0.69780788,
+      "start": 10.001
+    },
+    "13.324": {
+      "audioSamples": 286080,
+      "endSample": 286080,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.14198607,
+      "peakError": 0.7276907,
+      "start": 13.324
+    },
+    "15.999": {
+      "audioSamples": 286704,
+      "endSample": 286704,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.1089348,
+      "peakError": 0.81077537,
+      "start": 15.999
+    }
+  },
+  "v5": {
+    "0": {
+      "audioSamples": 286656,
+      "endSample": 286656,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.10900516,
+      "peakError": 0.81077537,
+      "start": 0
+    },
+    "0.016": {
+      "audioSamples": 285888,
+      "endSample": 285888,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.11088246,
+      "peakError": 0.81077537,
+      "start": 0.016
+    },
+    "9.999": {
+      "audioSamples": 285936,
+      "endSample": 285936,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.10191201,
+      "peakError": 0.69780788,
+      "start": 9.999
+    },
+    "10": {
+      "audioSamples": 285888,
+      "endSample": 285888,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.10193838,
+      "peakError": 0.69780788,
+      "start": 10
+    },
+    "10.001": {
+      "audioSamples": 286864,
+      "endSample": 286864,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.10127,
+      "peakError": 0.69780788,
+      "start": 10.001
+    },
+    "13.324": {
+      "audioSamples": 286080,
+      "endSample": 286080,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.14120229,
+      "peakError": 0.7276907,
+      "start": 13.324
+    },
+    "15.999": {
+      "audioSamples": 286704,
+      "endSample": 286704,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.10896085,
+      "peakError": 0.81077537,
+      "start": 15.999
+    }
+  },
+  "v6": {
+    "0": {
+      "audioSamples": 286656,
+      "endSample": 286656,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.10899678,
+      "peakError": 0.81077537,
+      "start": 0
+    },
+    "0.016": {
+      "audioSamples": 285888,
+      "endSample": 285888,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.11087614,
+      "peakError": 0.81077537,
+      "start": 0.016
+    },
+    "9.999": {
+      "audioSamples": 285936,
+      "endSample": 285936,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.10191178,
+      "peakError": 0.69780788,
+      "start": 9.999
+    },
+    "10": {
+      "audioSamples": 285888,
+      "endSample": 285888,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.10193815,
+      "peakError": 0.69780788,
+      "start": 10
+    },
+    "10.001": {
+      "audioSamples": 286864,
+      "endSample": 286864,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.10126745,
+      "peakError": 0.69780788,
+      "start": 10.001
+    },
+    "13.324": {
+      "audioSamples": 286080,
+      "endSample": 286080,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.14118807,
+      "peakError": 0.7276907,
+      "start": 13.324
+    },
+    "15.999": {
+      "audioSamples": 286704,
+      "endSample": 286704,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 2112,
+      "atZero": -0.10895221,
+      "peakError": 0.81077537,
+      "start": 15.999
+    }
+  },
+  "release": {
+    "0": {
+      "audioSamples": 288000,
+      "endSample": 288000,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 0,
+      "atZero": 1.0,
+      "peakError": 1.2e-07,
+      "start": 0
+    },
+    "0.016": {
+      "audioSamples": 288000,
+      "endSample": 288000,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 0,
+      "atZero": 1.0,
+      "peakError": 1.2e-07,
+      "start": 0.016
+    },
+    "9.999": {
+      "audioSamples": 288000,
+      "endSample": 288000,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 0,
+      "atZero": 1.0,
+      "peakError": 1.5e-07,
+      "start": 9.999
+    },
+    "10": {
+      "audioSamples": 288000,
+      "endSample": 288000,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 0,
+      "atZero": 1.0,
+      "peakError": 1.5e-07,
+      "start": 10
+    },
+    "10.001": {
+      "audioSamples": 288000,
+      "endSample": 288000,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 0,
+      "atZero": 1.0,
+      "peakError": 1.8e-07,
+      "start": 10.001
+    },
+    "13.324": {
+      "audioSamples": 288000,
+      "endSample": 288000,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 0,
+      "atZero": 1.0,
+      "peakError": 1.6e-07,
+      "start": 13.324
+    },
+    "15.999": {
+      "audioSamples": 288000,
+      "endSample": 288000,
+      "firstSample": 0,
+      "frames": 144,
+      "ffmpegSamples": 288000,
+      "offsetSamples": 0,
+      "atZero": 1.0,
+      "peakError": 1.2e-07,
+      "start": 15.999
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "picks": {
+    "animation": {
+      "original": [
+        "Plain"
+      ],
+      "river": [
+        "Plain"
+      ],
+      "delta": [
+        "V5"
+      ]
+    },
+    "photography": {
+      "original": [
+        "Plain"
+      ],
+      "river": [
+        "Plain"
+      ],
+      "delta": [
+        "V6"
+      ]
+    },
+    "writing": {
+      "original": [
+        "Plain"
+      ],
+      "river": [
+        "V6"
+      ],
+      "delta": [
+        "V6"
+      ]
+    },
+    "video": {
+      "original": [
+        "V6"
+      ],
+      "river": [
+        "V6"
+      ],
+      "delta": [
+        "V6"
+      ]
+    },
+    "motion": {
+      "original": [
+        "V5"
+      ],
+      "river": [
+        "V5"
+      ],
+      "delta": [
+        "V5"
+      ]
+    },
+    "captions": {
+      "original": [
+        "Plain"
+      ],
+      "river": [
+        "Plain"
+      ],
+      "delta": [
+        "Plain"
+      ]
+    }
+  },
+  "agreements": 8,
+  "unanimous": 3
+}

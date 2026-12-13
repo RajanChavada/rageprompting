@@ -1,0 +1,38 @@
+{
+  "plain": {
+    "Round down": true,
+    "Drop repeated shots": true,
+    "Swap simultaneous speakers": true,
+    "Allow markup": true,
+    "Wrap hours at 100": true,
+    "Accept whitespace lines": true,
+    "Accept boolean rates": true,
+    "Allow a negative frame": true,
+    "Ignore duplicate fields": true,
+    "Reject 240 fps": true
+  },
+  "v5": {
+    "Round down": true,
+    "Drop repeated shots": true,
+    "Swap simultaneous speakers": true,
+    "Allow markup": true,
+    "Wrap hours at 100": false,
+    "Accept whitespace lines": true,
+    "Accept boolean rates": true,
+    "Allow a negative frame": false,
+    "Ignore duplicate fields": false,
+    "Reject 240 fps": false
+  },
+  "v6": {
+    "Round down": true,
+    "Drop repeated shots": true,
+    "Swap simultaneous speakers": true,
+    "Allow markup": true,
+    "Wrap hours at 100": true,
+    "Accept whitespace lines": true,
+    "Accept boolean rates": true,
+    "Allow a negative frame": true,
+    "Ignore duplicate fields": true,
+    "Reject 240 fps": true
+  }
+}

@@ -1,0 +1,1 @@
+Design the little moving mark on Low Tide, my ocean radio. It should tell me at a glance whether the radio is off, hunting, or locked onto a station. Make that moment of finding a station feel so good I want to keep turning the dial. No words. Give me a working component I can drop straight in. See DELIVERY.md.

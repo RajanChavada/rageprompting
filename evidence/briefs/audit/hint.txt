@@ -1,0 +1,1 @@
+My editor and the built-in Mac player both show six seconds, but I swear the music starts a hair later in the song on the Mac.
