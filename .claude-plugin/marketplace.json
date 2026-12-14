@@ -1,0 +1,12 @@
+{
+  "name": "rajan-chavada",
+  "owner": { "name": "Rajan Chavada" },
+  "description": "Rajan Chavada's tools for building and fixing software.",
+  "plugins": [
+    {
+      "name": "rageprompting",
+      "source": "./",
+      "description": "Build and test a rough idea with Rageprompting. Use Fix This to turn a vague bug report into a repair you can verify."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "rageprompting",
+  "displayName": "Rageprompting",
+  "version": "1.2.0",
+  "description": "Build and test a rough idea with Rageprompting. Use Fix This to turn a vague bug report into a repair you can verify.",
+  "author": { "name": "Rajan Chavada" },
+  "homepage": "https://rajanchavada.github.io/rageprompting/",
+  "repository": "https://github.com/RajanChavada/rageprompting",
+  "license": "MIT",
+  "icon": "./assets/icon.png"
+}
