@@ -1,0 +1,26 @@
+{
+  "name": "rageprompting",
+  "version": "1.2.0",
+  "description": "Build and test a rough idea with Rageprompting. Use Fix This to turn a vague bug report into a repair you can verify.",
+  "author": { "name": "Rajan Chavada" },
+  "homepage": "https://rajanchavada.github.io/rageprompting/",
+  "repository": "https://github.com/RajanChavada/rageprompting",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Rageprompting",
+    "shortDescription": "Build ideas and verify fixes",
+    "longDescription": "Give Rageprompting a rough idea. It builds a first version, improves the weakest part and tests the result. After a failure, use Fix This to turn your project's rules and the error into a reusable repair prompt. It makes the change and reruns the failing case. Editing and testing depend on the files and tools available in your session.",
+    "developerName": "Rajan Chavada",
+    "category": "Developer Tools",
+    "capabilities": ["Build prototypes", "Diagnose bugs", "Test repairs"],
+    "websiteURL": "https://rajanchavada.github.io/rageprompting/",
+    "supportURL": "https://github.com/RajanChavada/rageprompting/issues",
+    "defaultPrompt": [
+      "Use Rageprompting to build a radio that picks up life at the bottom of the ocean.",
+      "Fix this. Use the last failing test and show me what changed."
+    ],
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  }
+}

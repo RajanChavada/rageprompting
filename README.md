@@ -2,11 +2,42 @@
 
 [![Rageprompting. Give your agent a rough goal. Make it prove the result.](assets/cover.jpg)](https://rajanchavada.github.io/rageprompting/)
 
-Two skills for **Codex, Claude Code and Cursor**. Use [Rageprompting](skills/rageprompting/SKILL.md) to build from a rough idea. Use [Fix This](skills/fixthis/SKILL.md) to repair something in the project you have open.
+Give [Rageprompting](skills/rageprompting/SKILL.md) a rough idea and it builds a version you can try. Say [Fix This](skills/fixthis/SKILL.md) after a failure and it uses the project's rules to write a repair prompt, make the change and test it.
 
 [Try Fix This](#fix-this) · [Take the blind test](https://rajanchavada.github.io/rageprompting/) · [Play Low Tide](https://rajanchavada.github.io/rageprompting/apps/low-tide/) · [Read the original results](evidence/README.md)
 
 ## Install
+
+Pick one install method. The plugin bundles both skills. If you already installed the individual skills, you can keep using the short commands.
+
+### Claude Code
+
+Run this in your terminal to install from the [GitHub marketplace](.claude-plugin/marketplace.json).
+
+```sh
+claude plugin install rageprompting --marketplace RajanChavada/rageprompting
+```
+
+In a new session, use `/rageprompting:fixthis` after a failure or `/rageprompting:rageprompting` followed by your idea.
+
+### Codex
+
+Add the [marketplace](.agents/plugins/marketplace.json) and install the plugin.
+
+```sh
+codex plugin marketplace add RajanChavada/rageprompting
+codex plugin add rageprompting@rajan-chavada
+```
+
+In a new session, use `$rageprompting:fixthis` or `$rageprompting:rageprompting`.
+
+### ChatGPT
+
+Download the [ChatGPT plugin ZIP](https://github.com/RajanChavada/rageprompting/releases/latest/download/rageprompting-chatgpt.zip). Open [Plugins](https://chatgpt.com/plugins) on the web and choose **Add ZIP file** if your account allows uploads. Select the ZIP without extracting it. [Imported copies need a new upload for updates.](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
+
+Try `Fix this` with a failing example and the relevant files. The plugin adds instructions. Editing files and running tests require project access and tools in that session.
+
+### Individual skills for Cursor, Claude Code or Codex
 
 Run this in your project and choose your agent when prompted.
 
@@ -41,6 +72,8 @@ If two failures fit, it asks which one you mean. If it can't find a failure, it 
 [Try the booking experiment](evidence/fixthis/README.md) · [Recheck the clip picker repair](evidence/fixthis/README.md#replay)
 
 ## Rageprompting
+
+These examples use the short Claude Code command. With the plugin, use the build command for your agent above.
 
 ```text
 /rageprompting Make a radio that picks up life at the bottom of the ocean.
@@ -90,4 +123,4 @@ These were small tests with AI judges from one model family. The prompts shared 
 
 [xQc's coding streams](https://www.youtube.com/watch?v=uaCyO5FRyyo) and [Lauren Tan's posts](https://x.com/poteto/status/2126754224843473374) inspired the experiment. The part I wanted to keep was the quick feedback. Let the agent choose how to build it. Get specific the moment something feels wrong.
 
-[MIT](LICENSE) covers the skill and original code. The artwork, sound and movies are separate. Third-party code keeps its own license.
+[MIT](LICENSE) covers the skills and original code. The artwork, sound and movies are separate. Third-party code keeps its own license.
