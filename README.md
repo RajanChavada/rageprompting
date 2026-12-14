@@ -8,15 +8,19 @@ Two skills for **Codex, Claude Code and Cursor**. Use [Rageprompting](skills/rag
 
 ## Install
 
-To install both skills from this checkout, run the following in your project. Replace the path with the location of this library. To add just one skill, keep only its name after `--skill`.
+Run this in your project and choose your agent when prompted.
 
 ```sh
-npx skills add /path/to/rageprompting --skill rageprompting fixthis
+npx skills add RajanChavada/rageprompting --skill rageprompting fixthis
 ```
 
-The [v1.0.0 release](https://github.com/RajanChavada/rageprompting/releases/tag/v1.0.0) contains the original build skill. To install that version from GitHub, run `npx skills add RajanChavada/rageprompting --skill rageprompting`.
+Already have Rageprompting? Add just Fix This.
 
-For a manual install, copy either folder in [skills](skills) into the project folder below. Keep its contents together. Start a new session in the project.
+```sh
+npx skills add RajanChavada/rageprompting --skill fixthis
+```
+
+For a manual install, download [both skills](https://github.com/RajanChavada/rageprompting/releases/latest/download/both.zip), [Fix This](https://github.com/RajanChavada/rageprompting/releases/latest/download/fixthis.zip) or [Rageprompting](https://github.com/RajanChavada/rageprompting/releases/latest/download/rageprompting.zip). Extract the folders into the project folder below. Start a new session.
 
 | Agent | Project folder | Repair | Build |
 | --- | --- | --- | --- |
@@ -34,7 +38,7 @@ The agent looks at the evidence you gave it, the code and the project's own rule
 
 If two failures fit, it asks which one you mean. If it can't find a failure, it asks for one clue. To get only the expanded prompt, say `fix this, prompt only`.
 
-[Try the same bug under two different booking rules](evidence/fixthis/README.md).
+[Try the booking experiment](evidence/fixthis/README.md) · [Recheck the clip picker repair](evidence/fixthis/README.md#replay)
 
 ## Rageprompting
 

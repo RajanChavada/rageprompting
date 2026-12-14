@@ -39,3 +39,17 @@ With the final skill installed, we ran `$fixthis` alone in a fresh session for e
 We also tried typing only `fix this`. In one session Codex fixed the seat count without opening the skill, so the answer omitted the reusable prompt. Use the command when you want to be sure the agent receives the instructions.
 
 During development we ran 14 Codex sessions across three versions of the instructions. The logs show a successful read of the skill in 8 of 9 sessions with just the two words and 5 of 5 that named the skill. These counts include retries, a prompt-only request, a healthy project and a project with two unrelated failures. The last two asked for clarification without editing. Repeated runs on a few examples cannot predict how often other agents will select the skill or whether it improves their repairs.
+
+## Replay
+
+We also gave Codex a [clip picker](replay/starter/README.md) and typed `fix this`. The 20-second demo repeated six seconds of the same footage. The [repaired picker](replay/repaired/reel.mjs) selected three clips worth 159 votes without repeating footage. The original cut earned 152 votes.
+
+Run these commands from the repository root with Python 3 and Node 22 or newer.
+
+```sh
+node evidence/fixthis/replay/starter/demo.mjs
+node evidence/fixthis/replay/repaired/demo.mjs
+python3 evidence/fixthis/replay/repaired/verify.py
+```
+
+The verifier runs the repair's regression tests against both versions. The [separate checker](replay/check.mjs) scores the original requirements. The starter passed 54 of 128 cases and the repair passed all 128. The checker also tries a later request to open with a starred clip. The repair passed 25 of those 128 cases. We excluded that group from the original score because the agent never received the later request.
