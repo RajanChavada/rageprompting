@@ -1,0 +1,3 @@
+interface:
+  display_name: "Fix This"
+  short_description: "Turn a vague bug report into a verified code fix"
