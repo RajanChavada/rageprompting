@@ -2,27 +2,45 @@
 
 [![Rageprompting. Give your agent a rough goal. Make it prove the result.](assets/cover.jpg)](https://rajanchavada.github.io/rageprompting/)
 
-An agent skill for **Codex, Claude Code and Cursor**. Give it a rough goal. It tries a few approaches, builds one, pushes on the weakest part and checks the result someone will actually use.
+Two skills for **Codex, Claude Code and Cursor**. Use [Rageprompting](skills/rageprompting/SKILL.md) to build from a rough idea. Use [Fix This](skills/fixthis/SKILL.md) to repair something in the project you have open.
 
-[Take the blind test](https://rajanchavada.github.io/rageprompting/) · [Play Low Tide](https://rajanchavada.github.io/rageprompting/apps/low-tide/) · [Read the results](evidence/README.md) · [Download the skill](https://github.com/RajanChavada/rageprompting/releases/latest/download/rageprompting.zip)
+[Try Fix This](#fix-this) · [Take the blind test](https://rajanchavada.github.io/rageprompting/) · [Play Low Tide](https://rajanchavada.github.io/rageprompting/apps/low-tide/) · [Read the original results](evidence/README.md)
 
 ## Install
 
-Run this in the project where you want to use the skill. Choose your agent when prompted.
+Run this in your project and choose your agent when prompted.
 
 ```sh
-npx skills add RajanChavada/rageprompting --skill rageprompting
+npx skills add RajanChavada/rageprompting --skill rageprompting fixthis
 ```
 
-Prefer a manual install? Copy [skills/rageprompting](skills/rageprompting) into the folder for your agent. Keep the whole folder, including `references/`. Start a new session in the project.
+Already have Rageprompting? Add just Fix This.
 
-| Agent | Project folder | Start a task |
-| --- | --- | --- |
-| Codex | `.agents/skills/` | `$rageprompting` |
-| Claude Code | `.claude/skills/` | `/rageprompting` |
-| Cursor | `.cursor/skills/` | `/rageprompting` |
+```sh
+npx skills add RajanChavada/rageprompting --skill fixthis
+```
 
-## Try it
+For a manual install, download [both skills](https://github.com/RajanChavada/rageprompting/releases/latest/download/both.zip), [Fix This](https://github.com/RajanChavada/rageprompting/releases/latest/download/fixthis.zip) or [Rageprompting](https://github.com/RajanChavada/rageprompting/releases/latest/download/rageprompting.zip). Extract the folders into the project folder below. Start a new session.
+
+| Agent | Project folder | Repair | Build |
+| --- | --- | --- | --- |
+| Codex | `.agents/skills/` | `$fixthis` | `$rageprompting` |
+| Claude Code | `.claude/skills/` | `/fixthis` | `/rageprompting` |
+| Cursor | `.cursor/skills/` | `/fixthis` | `/rageprompting` |
+
+## Fix This
+
+Run the repair command by itself after a failure. You can also type `fix this`. Automatic selection missed one of our nine attempts, so use the command when you want the full workflow.
+
+The agent looks at the evidence you gave it, the code and the project's own rules. It writes a prompt you can reuse, then makes the change and checks the result in the same turn. Here is one prompt it wrote for a pottery studio.
+
+> Fix available() in seats.py. The booking example returns 8 seats instead of 6. With 10 seats, 4 paid guests, 2 on hold and 2 cancelled, the desk prints “Seats left 7” instead of “Seats left 4”. Follow README.md by counting every paid and held guest, ignoring cancellations and keeping the result at or above zero. Preserve the noon poster and check-in message. Verify with python3 -B examples.py && python3 -B desk.py.
+
+If two failures fit, it asks which one you mean. If it can't find a failure, it asks for one clue. To get only the expanded prompt, say `fix this, prompt only`.
+
+[Try the booking experiment](evidence/fixthis/README.md) · [Recheck the clip picker repair](evidence/fixthis/README.md#replay)
+
+## Rageprompting
 
 ```text
 /rageprompting Make a radio that picks up life at the bottom of the ocean.
@@ -45,7 +63,7 @@ Show me where it breaks. Fix it and replay the file.
 
 [Low Tide](https://rajanchavada.github.io/rageprompting/apps/low-tide/) is the finished demo. Choose **Tune in**, drag to frame a shot and press **M** to save a six-second MP4. Visit all three stations and try the fourth transmission in reverse.
 
-## What the agent does
+## How Rageprompting builds
 
 1. **Define the win.** Name the outcome, the failure that would ruin it and the evidence you'll get back.
 2. **Try alternatives.** For an open brief, make three small working attempts with the same input. For a fixed change, start with the fix.
@@ -56,7 +74,7 @@ Show me where it breaks. Fix it and replay the file.
 
 One lead owns the result. When a job splits, the lead names each owner and what they must hand back. The skill is a set of instructions. It uses the tools and permissions your agent already has.
 
-## Did the skill beat a plain prompt?
+## Did Rageprompting beat a plain prompt?
 
 [![Three six-second moon jelly animations. Which swims most convincingly?](assets/choose.gif)](https://rajanchavada.github.io/rageprompting/)
 
