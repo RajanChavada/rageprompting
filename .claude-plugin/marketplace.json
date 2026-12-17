@@ -6,7 +6,7 @@
     {
       "name": "rageprompting",
       "source": "./",
-      "description": "Build and test a rough idea with Rageprompting. Use Fix This to turn a vague bug report into a repair you can verify."
+      "description": "Give an agent a rough goal or a backlog. It splits the work, tests the results and retries failures. Use Fix This to diagnose and repair bugs."
     }
   ]
 }
