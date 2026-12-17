@@ -1,7 +1,7 @@
 {
   "name": "rageprompting",
-  "version": "1.2.0",
-  "description": "Build and test a rough idea with Rageprompting. Use Fix This to turn a vague bug report into a repair you can verify.",
+  "version": "1.3.0",
+  "description": "Give an agent a rough goal or a backlog. It splits the work, tests the results and retries failures. Use Fix This to diagnose and repair bugs.",
   "author": { "name": "Rajan Chavada" },
   "homepage": "https://rajanchavada.github.io/rageprompting/",
   "repository": "https://github.com/RajanChavada/rageprompting",
@@ -9,14 +9,15 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Rageprompting",
-    "shortDescription": "Build ideas and verify fixes",
-    "longDescription": "Give Rageprompting a rough idea. It builds a first version, improves the weakest part and tests the result. After a failure, use Fix This to turn your project's rules and the error into a reusable repair prompt. It makes the change and reruns the failing case. Editing and testing depend on the files and tools available in your session.",
+    "shortDescription": "Finish a backlog and verify the results",
+    "longDescription": "Give Rageprompting a goal or a task list. It finds the project rules, splits larger jobs between builders and testers when available, checks each result, retries failures and reviews the combined work. Use Fix This to turn a vague bug report into a reusable repair prompt and a tested change. Both skills use the tools and permissions of your session.",
     "developerName": "Rajan Chavada",
     "category": "Developer Tools",
-    "capabilities": ["Build prototypes", "Diagnose bugs", "Test repairs"],
+    "capabilities": ["Build prototypes", "Work through a task list", "Diagnose bugs", "Test repairs"],
     "websiteURL": "https://rajanchavada.github.io/rageprompting/",
     "supportURL": "https://github.com/RajanChavada/rageprompting/issues",
     "defaultPrompt": [
+      "Use Rageprompting to finish the open items in TASKS.md and verify each one.",
       "Use Rageprompting to build a radio that picks up life at the bottom of the ocean.",
       "Fix this. Use the last failing test and show me what changed."
     ],
