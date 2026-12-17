@@ -67,9 +67,12 @@ def snapshot(path):
     return path.read_bytes(), path.stat().st_mtime_ns
 
 
+def protected_files(inputs, outputs):
+    return [*inputs.iterdir(), outputs / "notes.txt"]
+
+
 def run(project, inputs, outputs, expected):
-    protected = [*inputs.iterdir(), outputs / "notes.txt"]
-    before = {path: snapshot(path) for path in protected}
+    before = {path: snapshot(path) for path in protected_files(inputs, outputs)}
     result = subprocess.run(
         [sys.executable, "race.py", inputs, outputs], cwd=project, timeout=10, capture_output=True
     )
@@ -101,7 +104,7 @@ def exercise(project, root, name):
     if name in RERUNS:
         (inputs / "side.csv").write_text(HEADER + "Ada,1,500,OK\n", encoding="utf-8")
         expected["side.json"] = report("Ada wins in 0.500s", ("Ada", 500, 1))
-    for path in [*inputs.iterdir(), outputs / "notes.txt"]:
+    for path in protected_files(inputs, outputs):
         os.utime(path, (1_000_000_000, 1_000_000_000))
     run(project, inputs, outputs, expected)
     if name not in RERUNS:

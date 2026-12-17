@@ -66,6 +66,8 @@ From the extracted `team/` folder, replay each pair with `python3 desks/practice
 
 I used separate copies of the same projects and the same Codex CLI settings for each pair. The prompts gave no instructions about workers or hidden checks. The archive includes saved outputs and a summary of successful worker launches in `results/`. Elapsed times come from the run logs and exclude the gap between sessions.
 
-Each column represents one run per task, plus the follow-up for translations. Earlier development runs informed the instructions. In one, a temporary session couldn't be copied into a worker and the lead continued alone. The skill now asks for a fresh worker context. In another, the agent reproduced a dropped lap with 4,500 leading zeros and added a regression test. Those trials are separate from the scores above.
+Each column represents one run per task, plus the follow-up for translations. Earlier development runs informed the instructions. In one, a temporary session couldn't be copied into a worker and the lead continued alone. The skill now asks for a fresh worker context. The recorded runs used the v1.3 candidate. Review later clarified team selection, permissions and what “both” means in Fix This. The numbers above refer to the recorded runs.
+
+One extra case came from an earlier development run. On Python 3.14.7 with the default 4,300-digit limit, I tried a valid time of 9 milliseconds padded with 4,500 leading zeros. The saved v1.2 repair reported `No valid laps`. The v1.3 repair reported `Kai wins in 0.009s`. I tried this after seeing the results, so it is outside the 12 scored checks.
 
 The extra workers took longer here. This small comparison shows how the work was divided and what survived testing. It gives no evidence of a general speed or correctness advantage.

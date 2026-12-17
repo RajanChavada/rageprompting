@@ -124,7 +124,7 @@ Show me where it breaks. Fix it and replay the file.
 3. **Retry what failed.** Replay the failing input after each repair. Change tactics when a failure repeats. Check off verified local tasks and keep going on the others. For an open brief, try to improve the weakest moment and keep the change only if the result improves.
 4. **Review the combined work.** Check the request and the project's conventions separately. Cut excess code and copy. Rerun the real workflow, including failure and recovery.
 
-When installed and applicable, the skills use pstack's `poteto-mode`, `tdd`, `code-review`, `deslop` for code and `unslop` for writing. The agent can perform the same steps directly. [Challenge mode](skills/rageprompting/references/challenge.md) adds a fresh attempt to break the finished delivery using a case kept out of development.
+The lead can use pstack's `poteto-mode` playbooks. It also looks for installed skills such as `tdd`, `code-review`, `deslop` for code and `unslop` for writing. If a helper is missing, the agent does that step directly. [Challenge mode](skills/rageprompting/references/challenge.md) adds a fresh attempt to break the finished delivery using a case kept out of development.
 
 **What changed in our tests?** Both versions passed 12 race checks and caught 12 planted mistakes. With a translation blocked, v1.3 left the five finished items checked off. v1.2 left the board empty until the next session. The team took longer in all three comparisons. [See the results and run the checks](evidence/team/README.md)
 
